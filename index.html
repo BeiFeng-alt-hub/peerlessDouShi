@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斗罗大陆冒险游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a2e;
+            color: #f0f0f0;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 20% 30%, rgba(64, 64, 96, 0.3) 0%, transparent 20%),
+                              radial-gradient(circle at 80% 80%, rgba(96, 32, 64, 0.3) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4a4a8a;
+        }
+        
+        h1 {
+            color: #ffcc00;
+            font-size: 2.8rem;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            color: #aaaaff;
+            font-size: 1.2rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .game-area {
+            background-color: rgba(30, 30, 60, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4a4a8a;
+        }
+        
+        .systems-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .panel {
+            background-color: rgba(30, 30, 60, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid #4a4a8a;
+        }
+        
+        .panel h2 {
+            color: #66ccff;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4a4a8a;
+            font-size: 1.5rem;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            background: linear-gradient(to bottom, #5a5aaa, #3a3a7a);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            box-shadow: 0 5px 0 #2a2a5a;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to bottom, #6a6aba, #4a4a8a);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #2a2a5a;
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #2a2a5a;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to bottom, #ff9900, #cc7700);
+            box-shadow: 0 5px 0 #996600;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to bottom, #ffaa22, #dd8800);
+            box-shadow: 0 8px 0 #996600;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to bottom, #ff5555, #cc3333);
+            box-shadow: 0 5px 0 #992222;
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(to bottom, #ff6666, #dd4444);
+            box-shadow: 0 8px 0 #992222;
+        }
+        
+        .notice-content {
+            height: 150px;
+            overflow-y: auto;
+            padding: 10px;
+            background-color: rgba(20, 20, 40, 0.7);
+            border-radius: 8px;
+            border: 1px solid #5555aa;
+        }
+        
+        .notice-content p {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .soul-ring {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 5px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+        
+        .white { background-color: #f0f0f0; }
+        .yellow { background-color: #ffcc00; }
+        .purple { background-color: #aa55ff; }
+        .black { background-color: #333333; }
+        .red { background-color: #ff4444; }
+        .platinum { background-color: #e5e4e2; }
+        
+        .soul-ring::after {
+            content: attr(data-year);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: #aaa;
+        }
+        
+        .soul-bone {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: rgba(40, 40, 80, 0.5);
+            border-radius: 8px;
+        }
+        
+        .bone-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #9966cc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .game-screen {
+            width: 100%;
+            height: 500px;
+            background-color: #0a0a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+            border: 2px solid #5555aa;
+        }
+        
+        .player {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #44aa44;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            border: 2px solid #88ff88;
+            box-shadow: 0 0 10px #44aa44;
+        }
+        
+        .monster {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.7rem;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .control-btn {
+            padding: 15px;
+            font-size: 1.2rem;
+            background-color: #5555aa;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .control-btn:hover {
+            background-color: #6666bb;
+        }
+        
+        .control-btn:active {
+            background-color: #444499;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            background-color: rgba(40, 40, 80, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaaaff;
+        }
+        
+        .message-log {
+            height: 100px;
+            overflow-y: auto;
+            padding: 10px;
+            background-color: rgba(20, 20, 40, 0.7);
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #5555aa;
+            font-size: 0.9rem;
+        }
+        
+        .message {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        
+        .message-combat {
+            background-color: rgba(255, 100, 100, 0.2);
+            color: #ff9999;
+        }
+        
+        .message-loot {
+            background-color: rgba(100, 255, 100, 0.2);
+            color: #99ff99;
+        }
+        
+        .message-system {
+            background-color: rgba(100, 100, 255, 0.2);
+            color: #9999ff;
+        }
+        
+        .back-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #4a4a8a;
+            color: #8888cc;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .game-screen {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>斗罗大陆冒险游戏</h1>
+            <p class="subtitle">吸收斗环，获取斗骨，成为最强魂师！</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- 主游戏区 -->
+            <div class="game-area" id="main-game-area">
+                <h2>游戏主界面</h2>
+                <div class="panel">
+                    <h2>公告栏</h2>
+                    <div class="notice-content" id="notice-content">
+                        <p>欢迎来到斗罗大陆冒险游戏！</p>
+                        <p>当前版本：1.0</p>
+                        <p>游戏规则：</p>
+                        <p>1. 点击"开始冒险"进入副本挑战怪物</p>
+                        <p>2. 击败怪物有概率掉落斗环和斗骨</p>
+                        <p>3. 斗环年限决定颜色和属性加成</p>
+                        <p>4. 每人最多吸收9个斗环和1个斗骨</p>
+                        <p>5. 祝您游戏愉快！</p>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="start-adventure">开始冒险</button>
+                    <button class="btn" id="soul-ring-system">斗环系统</button>
+                    <button class="btn" id="equipment-system">装备系统</button>
+                </div>
+            </div>
+            
+            <!-- 系统区域 -->
+            <div class="systems-area">
+                <div class="panel">
+                    <h2>玩家状态</h2>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="player-hp">1000</div>
+                            <div class="stat-label">生命值</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="player-attack">100</div>
+                            <div class="stat-label">攻击力</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="soul-ring-count">0/9</div>
+                            <div class="stat-label">斗环数量</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="soul-bone-count">0/1</div>
+                            <div class="stat-label">斗骨数量</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h2>当前斗环</h2>
+                    <div id="current-soul-rings">
+                        <p style="color:#aaa; text-align:center;">暂无斗环</p>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h2>当前斗骨</h2>
+                    <div id="current-soul-bone">
+                        <p style="color:#aaa; text-align:center;">暂无斗骨</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 副本界面 -->
+        <div class="game-area hidden" id="dungeon-area">
+            <h2>副本挑战</h2>
+            <div class="game-screen" id="game-screen">
+                <div class="player" id="player"></div>
+                <!-- 怪物会通过JS动态生成 -->
+            </div>
+            
+            <div class="controls">
+                <button class="control-btn" id="move-up">上</button>
+                <button class="control-btn" id="move-left">左</button>
+                <button class="control-btn" id="move-down">下</button>
+                <button class="control-btn" id="move-right">右</button>
+                <button class="control-btn btn-danger" id="attack-btn">攻击</button>
+                <button class="control-btn btn-primary" id="absorb-btn">吸收</button>
+            </div>
+            
+            <div class="message-log" id="message-log">
+                <div class="message message-system">进入副本，击败怪物获取斗环！</div>
+            </div>
+            
+            <button class="btn back-btn" id="back-from-dungeon">返回主界面</button>
+        </div>
+        
+        <!-- 斗环系统界面 -->
+        <div class="game-area hidden" id="soul-ring-system-area">
+            <h2>斗环系统</h2>
+            <div class="panel">
+                <h3>已吸收斗环 (最多9个)</h3>
+                <div id="soul-ring-display">
+                    <!-- 斗环会通过JS动态生成 -->
+                </div>
+                <div style="margin-top: 20px;">
+                    <h3>斗环颜色等级</h3>
+                    <p>白色：10年~99年</p>
+                    <p>黄色：100年~999年</p>
+                    <p>紫色：1000年~9999年</p>
+                    <p>黑色：10000年~99999年</p>
+                    <p>红色：100000年~999999年</p>
+                    <p>白金色：1000000年</p>
+                </div>
+            </div>
+            <button class="btn back-btn" id="back-from-soul-ring">返回主界面</button>
+        </div>
+        
+        <!-- 装备系统界面 -->
+        <div class="game-area hidden" id="equipment-system-area">
+            <h2>装备系统</h2>
+            <div class="panel">
+                <h3>当前装备的斗骨</h3>
+                <div id="equipment-display">
+                    <!-- 斗骨会通过JS动态生成 -->
+                </div>
+                <div style="margin-top: 20px;">
+                    <h3>斗骨效果</h3>
+                    <p>每人只能装备一个斗骨</p>
+                    <p>斗骨攻击力加成 = 斗骨年限 × 2</p>
+                    <p>100000年以上怪物有10%概率掉落斗骨</p>
+                </div>
+            </div>
+            <button class="btn back-btn" id="back-from-equipment">返回主界面</button>
+        </div>
+        
+        <footer>
+            <p>斗罗大陆冒险游戏 © 2023 | 使用方向键移动，攻击和吸收按钮与怪物互动</p>
+        </footer>
+    </div>
+
+    <script>
+        // 游戏状态
+        const gameState = {
+            player: {
+                hp: 1000,
+                maxHp: 1000,
+                attack: 100,
+                x: 250,
+                y: 250,
+                soulRings: [],
+                soulBone: null
+            },
+            monsters: [],
+            gameActive: false,
+            selectedMonster: null
+        };
+
+        // 斗环颜色映射
+        const ringColors = {
+            white: { min: 10, max: 99, color: "white" },
+            yellow: { min: 100, max: 999, color: "yellow" },
+            purple: { min: 1000, max: 9999, color: "purple" },
+            black: { min: 10000, max: 99999, color: "black" },
+            red: { min: 100000, max: 999999, color: "red" },
+            platinum: { min: 1000000, max: 1000000, color: "platinum" }
+        };
+
+        // DOM元素
+        const mainGameArea = document.getElementById('main-game-area');
+        const dungeonArea = document.getElementById('dungeon-area');
+        const soulRingSystemArea = document.getElementById('soul-ring-system-area');
+        const equipmentSystemArea = document.getElementById('equipment-system-area');
+        
+        // 按钮
+        const startAdventureBtn = document.getElementById('start-adventure');
+        const soulRingSystemBtn = document.getElementById('soul-ring-system');
+        const equipmentSystemBtn = document.getElementById('equipment-system');
+        
+        const backFromDungeonBtn = document.getElementById('back-from-dungeon');
+        const backFromSoulRingBtn = document.getElementById('back-from-soul-ring');
+        const backFromEquipmentBtn = document.getElementById('back-from-equipment');
+        
+        // 游戏元素
+        const playerElement = document.getElementById('player');
+        const gameScreen = document.getElementById('game-screen');
+        const messageLog = document.getElementById('message-log');
+        
+        // 控制按钮
+        const moveUpBtn = document.getElementById('move-up');
+        const moveDownBtn = document.getElementById('move-down');
+        const moveLeftBtn = document.getElementById('move-left');
+        const moveRightBtn = document.getElementById('move-right');
+        const attackBtn = document.getElementById('attack-btn');
+        const absorbBtn = document.getElementById('absorb-btn');
+        
+        // 玩家状态显示
+        const playerHpElement = document.getElementById('player-hp');
+        const playerAttackElement = document.getElementById('player-attack');
+        const soulRingCountElement = document.getElementById('soul-ring-count');
+        const soulBoneCountElement = document.getElementById('soul-bone-count');
+        const currentSoulRingsElement = document.getElementById('current-soul-rings');
+        const currentSoulBoneElement = document.getElementById('current-soul-bone');
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePlayerStats();
+            setupEventListeners();
+        });
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 主界面按钮
+            startAdventureBtn.addEventListener('click', startAdventure);
+            soulRingSystemBtn.addEventListener('click', showSoulRingSystem);
+            equipmentSystemBtn.addEventListener('click', showEquipmentSystem);
+            
+            // 返回按钮
+            backFromDungeonBtn.addEventListener('click', backToMain);
+            backFromSoulRingBtn.addEventListener('click', backToMain);
+            backFromEquipmentBtn.addEventListener('click', backToMain);
+            
+            // 控制按钮
+            moveUpBtn.addEventListener('click', () => movePlayer(0, -20));
+            moveDownBtn.addEventListener('click', () => movePlayer(0, 20));
+            moveLeftBtn.addEventListener('click', () => movePlayer(-20, 0));
+            moveRightBtn.addEventListener('click', () => movePlayer(20, 0));
+            attackBtn.addEventListener('click', attackMonster);
+            absorbBtn.addEventListener('click', absorbRing);
+            
+            // 键盘控制
+            document.addEventListener('keydown', handleKeydown);
+        }
+
+        // 处理键盘事件
+        function handleKeydown(event) {
+            if (!gameState.gameActive) return;
+            
+            switch(event.key) {
+                case 'ArrowUp':
+                case 'w':
+                case 'W':
+                    movePlayer(0, -20);
+                    break;
+                case 'ArrowDown':
+                case 's':
+                case 'S':
+                    movePlayer(0, 20);
+                    break;
+                case 'ArrowLeft':
+                case 'a':
+                case 'A':
+                    movePlayer(-20, 0);
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                case 'D':
+                    movePlayer(20, 0);
+                    break;
+                case ' ':
+                    attackMonster();
+                    break;
+                case 'e':
+                case 'E':
+                    absorbRing();
+                    break;
+            }
+        }
+
+        // 开始冒险
+        function startAdventure() {
+            hideAllAreas();
+            dungeonArea.classList.remove('hidden');
+            gameState.gameActive = true;
+            gameState.monsters = [];
+            gameState.selectedMonster = null;
+            
+            // 清空游戏区域
+            gameScreen.innerHTML = '<div class="player" id="player"></div>';
+            
+            // 重置玩家位置
+            gameState.player.x = 250;
+            gameState.player.y = 250;
+            updatePlayerPosition();
+            
+            // 生成怪物
+            generateMonsters(5);
+            
+            // 添加初始消息
+            addMessage("进入副本，寻找并击败怪物！", "system");
+        }
+
+        // 生成怪物
+        function generateMonsters(count) {
+            const screenWidth = gameScreen.clientWidth;
+            const screenHeight = gameScreen.clientHeight;
+            
+            for (let i = 0; i < count; i++) {
+                // 随机生成怪物位置（避免在玩家附近生成）
+                let x, y;
+                do {
+                    x = Math.floor(Math.random() * (screenWidth - 40)) + 20;
+                    y = Math.floor(Math.random() * (screenHeight - 40)) + 20;
+                } while (Math.abs(x - gameState.player.x) < 100 && Math.abs(y - gameState.player.y) < 100);
+                
+                // 随机生成怪物年限
+                const years = getRandomYears();
+                const monster = {
+                    id: i,
+                    years: years,
+                    hp: years,
+                    maxHp: years,
+                    x: x,
+                    y: y,
+                    element: null
+                };
+                
+                gameState.monsters.push(monster);
+                createMonsterElement(monster);
+            }
+        }
+
+        // 随机生成怪物年限
+        function getRandomYears() {
+            // 生成10到1000000之间的随机数，但倾向于低年份
+            const rand = Math.random();
+            if (rand < 0.5) return Math.floor(Math.random() * 90) + 10; // 10-99
+            if (rand < 0.75) return Math.floor(Math.random() * 900) + 100; // 100-999
+            if (rand < 0.9) return Math.floor(Math.random() * 9000) + 1000; // 1000-9999
+            if (rand < 0.97) return Math.floor(Math.random() * 90000) + 10000; // 10000-99999
+            if (rand < 0.995) return Math.floor(Math.random() * 900000) + 100000; // 100000-999999
+            return 1000000; // 1000000
+        }
+
+        // 创建怪物元素
+        function createMonsterElement(monster) {
+            const monsterElement = document.createElement('div');
+            monsterElement.className = 'monster';
+            monsterElement.id = `monster-${monster.id}`;
+            monsterElement.style.left = `${monster.x}px`;
+            monsterElement.style.top = `${monster.y}px`;
+            
+            // 根据年限设置颜色
+            const color = getRingColor(monster.years);
+            monsterElement.style.backgroundColor = getColorCode(color);
+            monsterElement.style.borderColor = getColorCode(color, true);
+            
+            // 显示年份缩写
+            let yearText = monster.years;
+            if (monster.years >= 1000) yearText = Math.floor(monster.years/1000) + 'K';
+            if (monster.years >= 1000000) yearText = '1M';
+            monsterElement.textContent = yearText;
+            
+            // 添加点击事件
+            monsterElement.addEventListener('click', () => selectMonster(monster));
+            
+            gameScreen.appendChild(monsterElement);
+            monster.element = monsterElement;
+        }
+
+        // 获取斗环颜色
+        function getRingColor(years) {
+            if (years >= 1000000) return "platinum";
+            if (years >= 100000) return "red";
+            if (years >= 10000) return "black";
+            if (years >= 1000) return "purple";
+            if (years >= 100) return "yellow";
+            return "white";
+        }
+
+        // 获取颜色代码
+        function getColorCode(color, bright = false) {
+            const colors = {
+                white: bright ? '#ffffff' : '#f0f0f0',
+                yellow: bright ? '#ffff00' : '#ffcc00',
+                purple: bright ? '#cc66ff' : '#aa55ff',
+                black: bright ? '#666666' : '#333333',
+                red: bright ? '#ff6666' : '#ff4444',
+                platinum: bright ? '#ffffff' : '#e5e4e2'
+            };
+            return colors[color] || colors.white;
+        }
+
+        // 选择怪物
+        function selectMonster(monster) {
+            // 取消之前选择的怪物
+            if (gameState.selectedMonster) {
+                gameState.selectedMonster.element.style.boxShadow = 'none';
+            }
+            
+            // 选择新怪物
+            gameState.selectedMonster = monster;
+            monster.element.style.boxShadow = `0 0 15px ${getColorCode(getRingColor(monster.years), true)}`;
+            
+            addMessage(`选中了${formatYears(monster.years)}怪物，HP: ${monster.hp}/${monster.maxHp}`, "combat");
+        }
+
+        // 移动玩家
+        function movePlayer(dx, dy) {
+            if (!gameState.gameActive) return;
+            
+            const screenWidth = gameScreen.clientWidth;
+            const screenHeight = gameScreen.clientHeight;
+            
+            // 计算新位置
+            let newX = gameState.player.x + dx;
+            let newY = gameState.player.y + dy;
+            
+            // 边界检查
+            newX = Math.max(20, Math.min(screenWidth - 20, newX));
+            newY = Math.max(20, Math.min(screenHeight - 20, newY));
+            
+            gameState.player.x = newX;
+            gameState.player.y = newY;
+            
+            updatePlayerPosition();
+            
+            // 检查是否靠近怪物
+            checkMonsterProximity();
+        }
+
+        // 更新玩家位置
+        function updatePlayerPosition() {
+            playerElement.style.left = `${gameState.player.x - 20}px`;
+            playerElement.style.top = `${gameState.player.y - 20}px`;
+        }
+
+        // 检查怪物接近
+        function checkMonsterProximity() {
+            let closestMonster = null;
+            let closestDistance = Infinity;
+            
+            gameState.monsters.forEach(monster => {
+                const dx = monster.x - gameState.player.x;
+                const dy = monster.y - gameState.player.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 80 && distance < closestDistance) {
+                    closestDistance = distance;
+                    closestMonster = monster;
+                }
+            });
+            
+            if (closestMonster && closestMonster !== gameState.selectedMonster) {
+                selectMonster(closestMonster);
+            }
+        }
+
+        // 攻击怪物
+        function attackMonster() {
+            if (!gameState.selectedMonster) {
+                addMessage("请先选择一个怪物！", "system");
+                return;
+            }
+            
+            const monster = gameState.selectedMonster;
+            const damage = gameState.player.attack;
+            
+            monster.hp -= damage;
+            
+            addMessage(`你对${formatYears(monster.years)}怪物造成了${damage}点伤害！`, "combat");
+            
+            // 更新怪物显示
+            if (monster.element) {
+                // 闪烁效果
+                monster.element.style.opacity = '0.5';
+                setTimeout(() => {
+                    if (monster.element) monster.element.style.opacity = '1';
+                }, 200);
+                
+                // 更新HP显示
+                let yearText = monster.years;
+                if (monster.years >= 1000) yearText = Math.floor(monster.years/1000) + 'K';
+                if (monster.years >= 1000000) yearText = '1M';
+                monster.element.textContent = `${yearText} (${monster.hp})`;
+            }
+            
+            // 检查怪物是否死亡
+            if (monster.hp <= 0) {
+                defeatMonster(monster);
+            }
+        }
+
+        // 击败怪物
+        function defeatMonster(monster) {
+            addMessage(`成功击败${formatYears(monster.years)}怪物！`, "combat");
+            
+            // 移除怪物元素
+            if (monster.element) {
+                monster.element.remove();
+            }
+            
+            // 从怪物列表中移除
+            const index = gameState.monsters.indexOf(monster);
+            if (index > -1) {
+                gameState.monsters.splice(index, 1);
+            }
+            
+            // 掉落斗环
+            dropSoulRing(monster);
+            
+            // 掉落斗骨（10%概率，仅限10万年以上怪物）
+            if (monster.years >= 100000 && Math.random() < 0.1) {
+                dropSoulBone(monster);
+            }
+            
+            // 清除选择
+            gameState.selectedMonster = null;
+            
+            // 如果所有怪物都被击败，生成新的怪物
+            if (gameState.monsters.length === 0) {
+                addMessage("所有怪物已被击败，生成新怪物！", "system");
+                setTimeout(() => generateMonsters(3), 1000);
+            }
+        }
+
+        // 掉落斗环
+        function dropSoulRing(monster) {
+            const ring = {
+                years: monster.years,
+                color: getRingColor(monster.years)
+            };
+            
+            addMessage(`获得${formatYears(monster.years)}${ring.color}色斗环！`, "loot");
+            
+            // 如果斗环已满，替换最弱的斗环
+            if (gameState.player.soulRings.length >= 9) {
+                const weakestRing = gameState.player.soulRings.reduce((min, ring) => 
+                    ring.years < min.years ? ring : min, gameState.player.soulRings[0]);
+                
+                const index = gameState.player.soulRings.indexOf(weakestRing);
+                gameState.player.soulRings[index] = ring;
+                addMessage(`斗环已满，替换了${formatYears(weakestRing.years)}斗环`, "system");
+            } else {
+                gameState.player.soulRings.push(ring);
+            }
+            
+            updatePlayerStats();
+        }
+
+        // 掉落斗骨
+        function dropSoulBone(monster) {
+            const bone = {
+                years: monster.years,
+                name: `${formatYears(monster.years)}斗骨`
+            };
+            
+            addMessage(`获得${bone.name}！`, "loot");
+            
+            // 替换现有斗骨
+            gameState.player.soulBone = bone;
+            updatePlayerStats();
+        }
+
+        // 吸收斗环
+        function absorbRing() {
+            if (!gameState.selectedMonster) {
+                addMessage("请先选择一个怪物！", "system");
+                return;
+            }
+            
+            // 检查斗环数量
+            if (gameState.player.soulRings.length >= 9) {
+                addMessage("斗环数量已达上限，无法吸收更多！", "system");
+                return;
+            }
+            
+            const monster = gameState.selectedMonster;
+            
+            // 吸收斗环（直接获得）
+            const ring = {
+                years: monster.years,
+                color: getRingColor(monster.years)
+            };
+            
+            gameState.player.soulRings.push(ring);
+            addMessage(`吸收了${formatYears(monster.years)}${ring.color}色斗环！`, "loot");
+            
+            // 击败怪物
+            defeatMonster(monster);
+            
+            updatePlayerStats();
+        }
+
+        // 格式化年份显示
+        function formatYears(years) {
+            if (years >= 1000000) return `${years/1000000}百万年`;
+            if (years >= 10000) return `${years/10000}万年`;
+            if (years >= 1000) return `${years/1000}千年`;
+            return `${years}年`;
+        }
+
+        // 更新玩家状态显示
+        function updatePlayerStats() {
+            // 计算总攻击力
+            let totalAttack = 100; // 基础攻击力
+            
+            // 斗环加成
+            gameState.player.soulRings.forEach(ring => {
+                totalAttack += ring.years;
+            });
+            
+            // 斗骨加成
+            if (gameState.player.soulBone) {
+                totalAttack += gameState.player.soulBone.years * 2;
+            }
+            
+            gameState.player.attack = totalAttack;
+            
+            // 更新显示
+            playerHpElement.textContent = `${gameState.player.hp}/${gameState.player.maxHp}`;
+            playerAttackElement.textContent = gameState.player.attack;
+            soulRingCountElement.textContent = `${gameState.player.soulRings.length}/9`;
+            soulBoneCountElement.textContent = gameState.player.soulBone ? "1/1" : "0/1";
+            
+            // 更新当前斗环显示
+            updateCurrentSoulRingsDisplay();
+            
+            // 更新当前斗骨显示
+            updateCurrentSoulBoneDisplay();
+        }
+
+        // 更新当前斗环显示
+        function updateCurrentSoulRingsDisplay() {
+            currentSoulRingsElement.innerHTML = '';
+            
+            if (gameState.player.soulRings.length === 0) {
+                currentSoulRingsElement.innerHTML = '<p style="color:#aaa; text-align:center;">暂无斗环</p>';
+                return;
+            }
+            
+            gameState.player.soulRings.forEach(ring => {
+                const ringElement = document.createElement('div');
+                ringElement.className = `soul-ring ${ring.color}`;
+                ringElement.dataset.year = formatYears(ring.years);
+                currentSoulRingsElement.appendChild(ringElement);
+            });
+        }
+
+        // 更新当前斗骨显示
+        function updateCurrentSoulBoneDisplay() {
+            currentSoulBoneElement.innerHTML = '';
+            
+            if (!gameState.player.soulBone) {
+                currentSoulBoneElement.innerHTML = '<p style="color:#aaa; text-align:center;">暂无斗骨</p>';
+                return;
+            }
+            
+            const boneElement = document.createElement('div');
+            boneElement.className = 'soul-bone';
+            boneElement.innerHTML = `
+                <div class="bone-icon">骨</div>
+                <div>
+                    <h4>${gameState.player.soulBone.name}</h4>
+                    <p>攻击力加成：+${gameState.player.soulBone.years * 2}</p>
+                </div>
+            `;
+            
+            currentSoulBoneElement.appendChild(boneElement);
+        }
+
+        // 显示斗环系统
+        function showSoulRingSystem() {
+            hideAllAreas();
+            soulRingSystemArea.classList.remove('hidden');
+            
+            // 更新斗环显示
+            const displayElement = document.getElementById('soul-ring-display');
+            displayElement.innerHTML = '';
+            
+            if (gameState.player.soulRings.length === 0) {
+                displayElement.innerHTML = '<p style="color:#aaa; text-align:center; padding:20px;">暂无斗环</p>';
+                return;
+            }
+            
+            // 显示所有斗环
+            gameState.player.soulRings.forEach((ring, index) => {
+                const ringElement = document.createElement('div');
+                ringElement.style.margin = '10px 0';
+                ringElement.style.padding = '10px';
+                ringElement.style.backgroundColor = 'rgba(40, 40, 80, 0.5)';
+                ringElement.style.borderRadius = '8px';
+                ringElement.style.display = 'flex';
+                ringElement.style.alignItems = 'center';
+                
+                const colorBox = document.createElement('div');
+                colorBox.className = `soul-ring ${ring.color}`;
+                colorBox.style.marginRight = '15px';
+                colorBox.dataset.year = '';
+                
+                const infoDiv = document.createElement('div');
+                infoDiv.innerHTML = `
+                    <h4>${ring.color}色斗环</h4>
+                    <p>年限：${formatYears(ring.years)} (${ring.years}年)</p>
+                    <p>攻击力加成：+${ring.years}</p>
+                `;
+                
+                ringElement.appendChild(colorBox);
+                ringElement.appendChild(infoDiv);
+                displayElement.appendChild(ringElement);
+            });
+        }
+
+        // 显示装备系统
+        function showEquipmentSystem() {
+            hideAllAreas();
+            equipmentSystemArea.classList.remove('hidden');
+            
+            // 更新装备显示
+            const displayElement = document.getElementById('equipment-display');
+            displayElement.innerHTML = '';
+            
+            if (!gameState.player.soulBone) {
+                displayElement.innerHTML = '<p style="color:#aaa; text-align:center; padding:20px;">暂无斗骨</p>';
+                return;
+            }
+            
+            const boneElement = document.createElement('div');
+            boneElement.className = 'soul-bone';
+            boneElement.style.margin = '20px 0';
+            boneElement.innerHTML = `
+                <div class="bone-icon" style="width:80px; height:80px; font-size:2rem;">骨</div>
+                <div>
+                    <h3>${gameState.player.soulBone.name}</h3>
+                    <p>年限：${formatYears(gameState.player.soulBone.years)} (${gameState.player.soulBone.years}年)</p>
+                    <p>攻击力加成：+${gameState.player.soulBone.years * 2}</p>
+                    <p>装备效果：攻击力提升${gameState.player.soulBone.years * 2}点</p>
+                </div>
+            `;
+            
+            displayElement.appendChild(boneElement);
+        }
+
+        // 返回主界面
+        function backToMain() {
+            hideAllAreas();
+            mainGameArea.classList.remove('hidden');
+            gameState.gameActive = false;
+        }
+
+        // 隐藏所有区域
+        function hideAllAreas() {
+            mainGameArea.classList.add('hidden');
+            dungeonArea.classList.add('hidden');
+            soulRingSystemArea.classList.add('hidden');
+            equipmentSystemArea.classList.add('hidden');
+        }
+
+        // 添加消息到日志
+        function addMessage(text, type = "system") {
+            const messageElement = document.createElement('div');
+            messageElement.className = `message message-${type}`;
+            messageElement.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+            
+            messageLog.appendChild(messageElement);
+            
+            // 自动滚动到底部
+            messageLog.scrollTop = messageLog.scrollHeight;
+            
+            // 限制消息数量
+            const messages = messageLog.getElementsByClassName('message');
+            if (messages.length > 20) {
+                messages[0].remove();
+            }
+        }
+    </script>
+</body>
+</html>
